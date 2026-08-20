@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CodeKav</title>
+<link rel="stylesheet" href="css/style.css" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css" />
+</head>
+<body>
+  <div id="app">
+
+    <!-- Top bar -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">&lt;/&gt;</span>
+        <span class="brand-name">CodeKav</span>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="openFolderBtn" class="btn btn-secondary">📁 Open Project</button>
+        <span id="currentProjectLabel" class="current-project"></span>
+
+        <div class="lang-toggle">
+          <label>Report language:</label>
+          <select id="languageSelect">
+            <option value="en">English</option>
+            <option value="fa">فارسی</option>
+          </select>
+        </div>
+
+        <button id="analyzeBtn" class="btn btn-primary" disabled>✨ Analyze Project</button>
+      </div>
+    </header>
+
+    <div class="main-layout">
+
+      <!-- File explorer -->
+      <aside class="sidebar">
+        <div class="sidebar-header">Explorer</div>
+        <div id="fileTree" class="file-tree">
+          <div class="empty-state">Open a project folder to get started.</div>
+        </div>
+      </aside>
+
+      <!-- Code viewer -->
+      <section class="editor-pane">
+        <div class="editor-tabbar">
+          <div id="activeFileLabel" class="active-file-label">No file selected</div>
+          <button id="analyzeFileBtn" class="btn btn-secondary" disabled>✨ Analyze File</button>
+        </div>
+        <pre id="codeView" class="code-view"><code id="codeContent" class="hljs"># Select a file from the explorer to view its contents</code></pre>
+      </section>
+
+      <!-- Analysis / report panel -->
+      <aside class="report-pane">
+        <div class="report-header">
+          <span>AI Analysis Report</span>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <button id="downloadReportBtn" class="btn btn-secondary" disabled>⬇ Download</button>
+            <span id="modelBadge" class="model-badge"></span>
+          </div>
+        </div>
+        <div id="reportContent" class="report-content" dir="ltr">
+          <!-- Step-by-step activity trace (visible during / after analysis) -->
+          <div id="progressLog" class="trace-panel hidden">
+            <button id="traceHeader" class="trace-header" type="button">
+              <svg class="trace-chevron" width="10" height="10" viewBox="0 0 10 10"><path d="M2 1 L8 5 L2 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span class="trace-spinner"></span>
+              <span id="traceHeaderText" class="trace-header-text">Analyzing…</span>
+            </button>
+            <div id="traceBody" class="trace-body"></div>
+          </div>
+          <!-- Final rendered report -->
+          <div id="finalReport">
+            <div class="empty-state">
+              Open a project and click <strong>Analyze Project</strong> to generate
+              a full architectural report — or open a file and click
+              <strong>Analyze File</strong> for a focused single-file analysis.
+            </div>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+
+    <footer class="statusbar">
+      <span id="statusText">Ready</span>
+      <span id="ollamaStatus" class="ollama-status">● checking Ollama…</span>
+    </footer>
+  </div>
+
+  <!-- Directory picker modal -->
+  <div id="browseModal" class="modal hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <span>Select a project folder</span>
+        <button id="closeBrowseModal" class="btn btn-icon">✕</button>
+      </div>
+      <div id="browsePath" class="browse-path"></div>
+      <div id="browseList" class="browse-list"></div>
+      <div class="modal-footer">
+        <button id="selectCurrentFolderBtn" class="btn btn-primary">Select This Folder</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
