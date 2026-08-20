@@ -1,0 +1,41 @@
+# --- Python (backend) ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+.venv/
+venv/
+env/
+.env
+*.env
+
+# PyInstaller build output
+backend/build/
+backend/dist/
+*.spec.bak
+
+# --- Node (frontend dev server) ---
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+
+# --- Editor / IDE ---
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# --- OS ---
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Project-specific ---
+# Analysis reports the app lets users download
+CodeKav_Report_*.md
+
+# Logs
+*.log
